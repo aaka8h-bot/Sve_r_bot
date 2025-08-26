@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <h2>Bot Settings</h2>
+        <div class="card">
+            <div class="card-body">
+                <div class="mb-4">
+                    <h4>Bot Information</h4>
+                    <div class="table-responsive">
+                        <table class="table">
+                            <tr>
+                                <th>Bot Name:</th>
+                                <td>TechVJ Bot</td>
+                            </tr>
+                            <tr>
+                                <th>Bot Username:</th>
+                                <td>@VJ_Botz</td>
+                            </tr>
+                            <tr>
+                                <th>Admin Users:</th>
+                                <td>
+                                    {% for admin in ADMINS %}
+                                    <span class="badge bg-primary">{{ admin }}</span>
+                                    {% endfor %}
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <h4>System Status</h4>
+                    <div class="table-responsive">
+                        <table class="table">
+                            <tr>
+                                <th>Database Status:</th>
+                                <td><span class="badge bg-success">Connected</span></td>
+                            </tr>
+                            <tr>
+                                <th>Bot Status:</th>
+                                <td><span class="badge bg-success">Running</span></td>
+                            </tr>
+                            <tr>
+                                <th>Last Update:</th>
+                                <td>{{ datetime.now().strftime('%Y-%m-%d %H:%M:%S') }}</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <h4>Maintenance</h4>
+                    <button class="btn btn-warning" onclick="if(confirm('Are you sure you want to restart the bot?')) alert('Bot restart functionality to be implemented')">
+                        <i class="fas fa-sync"></i> Restart Bot
+                    </button>
+                    <button class="btn btn-danger" onclick="if(confirm('Are you sure you want to clear all user sessions?')) alert('Clear sessions functionality to be implemented')">
+                        <i class="fas fa-user-slash"></i> Clear All Sessions
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

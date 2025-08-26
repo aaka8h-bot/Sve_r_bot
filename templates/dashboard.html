@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12 mb-4">
+        <h2>Dashboard</h2>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="card bg-primary text-white">
+            <div class="card-body">
+                <h5 class="card-title">Total Users</h5>
+                <h2 class="card-text">{{ stats.total_users }}</h2>
+                <i class="fas fa-users fa-3x position-absolute end-0 bottom-0 mb-3 me-3 opacity-50"></i>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card bg-success text-white">
+            <div class="card-body">
+                <h5 class="card-title">Active Sessions</h5>
+                <h2 class="card-text">{{ stats.active_sessions }}</h2>
+                <i class="fas fa-plug fa-3x position-absolute end-0 bottom-0 mb-3 me-3 opacity-50"></i>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card bg-info text-white">
+            <div class="card-body">
+                <h5 class="card-title">Admin Users</h5>
+                <h2 class="card-text">{{ ADMINS|length }}</h2>
+                <i class="fas fa-user-shield fa-3x position-absolute end-0 bottom-0 mb-3 me-3 opacity-50"></i>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                Quick Actions
+            </div>
+            <div class="card-body">
+                <a href="{{ url_for('broadcast') }}" class="btn btn-primary mb-2 w-100">
+                    <i class="fas fa-broadcast-tower"></i> New Broadcast
+                </a>
+                <a href="{{ url_for('users') }}" class="btn btn-secondary w-100">
+                    <i class="fas fa-users"></i> Manage Users
+                </a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                Bot Status
+            </div>
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <span>Bot Status:</span>
+                    <span class="badge bg-success">Online</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center mt-2">
+                    <span>Last Update:</span>
+                    <span>{{ datetime.now().strftime('%Y-%m-%d %H:%M:%S') }}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
